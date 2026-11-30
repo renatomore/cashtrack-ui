@@ -1,6 +1,19 @@
 {
   "en": [
     {
+      "version": "0.7.0",
+      "date": "2026-11-30",
+      "changes": {
+        "Added": [
+          "**Browser-Style Tabs (`ct-tabs` & `ct-tab-content`)**: New tab navigation system with VS Code-inspired integrated active tab design, optional icons (`showIcons`), optional new tab `+` button (`showAddButton`), closable tabs (`×` button and middle-click), optional horizontal Drag & Drop reordering (`reorderable`), keyboard navigation, and configurable clean or glassmorphic surface panels (`surface` / `contentSurface`).",
+          "**Color Design Tokens**: Added semantic color utility classes (`.text-brand`, `.text-primary`, `.text-secondary`, `.bg-surface`, `.bg-background`, `.border-subtle`, etc.) in `style.css` and a dedicated bilingual **Colors** documentation page under Design Tokens in the Showcase."
+        ],
+        "Changed": [
+          "**Showcase Branding**: Replaced the default Vite favicon with the official CashTrack UI layered gold emblem (`favicon.svg`) and updated the Showcase page title."
+        ]
+      }
+    },
+    {
       "version": "0.6.2",
       "date": "2026-10-06",
       "changes": {
@@ -146,6 +159,19 @@
     }
   ],
   "pt-BR": [
+    {
+      "version": "0.7.0",
+      "date": "2026-11-30",
+      "changes": {
+        "Adicionado": [
+          "**Abas Estilo Navegador (`ct-tabs` & `ct-tab-content`)**: Novo sistema de navegação em abas com visual integrado estilo VS Code, suporte opcional a ícones (`showIcons`), botão de nova aba `+` (`showAddButton`), fechamento de abas (`×` e clique do meio), reordenação horizontal via Drag & Drop (`reorderable`), navegação por teclado e painéis de conteúdo configuráveis entre modo limpo ou com fundo vitrificado (`surface` / `contentSurface`).",
+          "**Tokens de Cores**: Adicionadas classes utilitárias semânticas de cor (`.text-brand`, `.text-primary`, `.text-secondary`, `.bg-surface`, `.bg-background`, `.border-subtle`, etc.) no `style.css` e uma nova página bilíngue **Cores** na seção de Design Tokens do Showcase."
+        ],
+        "Alterado": [
+          "**Identidade do Showcase**: Substituído o favicon padrão do Vite pelo ícone oficial em camadas douradas do CashTrack UI (`favicon.svg`) e atualizado o título da página do Showcase."
+        ]
+      }
+    },
     {
       "version": "0.6.2",
       "date": "2026-10-06",
