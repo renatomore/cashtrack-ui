@@ -5,6 +5,15 @@ Todas as alterações notáveis a este projeto serão documentadas neste arquivo
 O formato é baseado em [Keep a Changelog](https://keepachangelog.com/pt-BR/1.1.0/),
 e este projeto adere ao [Semantic Versioning](https://semver.org/lang/pt-BR/).
 
+## [0.7.0] - 2026-11-30
+
+### Adicionado
+- **Abas Estilo Navegador (`ct-tabs` & `ct-tab-content`)**: Novo sistema de navegação em abas com visual integrado estilo VS Code, suporte opcional a ícones (`showIcons`), botão de nova aba `+` (`showAddButton`), fechamento de abas (`×` e clique do meio), reordenação horizontal via Drag & Drop (`reorderable`), navegação por teclado e painéis de conteúdo configuráveis entre modo limpo ou com fundo vitrificado (`surface` / `contentSurface`).
+- **Tokens de Cores**: Adicionadas classes utilitárias semânticas de cor (`.text-brand`, `.text-primary`, `.text-secondary`, `.bg-surface`, `.bg-background`, `.border-subtle`, etc.) no `style.css` e uma nova página bilíngue **Cores** na seção de Design Tokens do Showcase.
+
+### Alterado
+- **Identidade do Showcase**: Substituído o favicon padrão do Vite pelo ícone oficial em camadas douradas do CashTrack UI (`favicon.svg`) e atualizado o título da página do Showcase.
+
 ## [0.6.2] - 2026-10-06
 
 ### Alterado

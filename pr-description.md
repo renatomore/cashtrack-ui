@@ -1,27 +1,28 @@
-# PR: Refinamento de Tema Dourado e Navegação do Showcase (v0.6.2)
+# PR: Componente de Abas Estilo Navegador, Tokens de Cores e Identidade Visual (v0.7.0)
 
 ## Descrição
-Este Pull Request introduz melhorias visuais e correções na versão 0.6.2 do CashTrack UI. As alterações compreendem o reajuste da paleta de cores primárias para um tom de dourado fosco (`#9c8555`) estilo moeda sobre superfícies em cinza neutro, a resolução de conflitos de navegação no menu lateral do showcase (diferenciando os tokens de tipografia do componente `ct-typography`), a restauração da acentuação nos changelogs e a atualização da tabela de propriedades com a escala T-Shirt.
+Esta versão minor (`0.7.0`) adiciona os novos componentes `<ct-tabs>` e `<ct-tab-content>` com comportamento de abas estilo navegador e integração visual inspirada no VS Code, inclui a documentação e classes utilitárias de Tokens de Cores na seção de Design Tokens do Showcase, e atualiza o favicon oficial do projeto.
 
 ---
 
 ## Features (Novas Funcionalidades)
 
-### 🎨 Tema e Design System
-- **Paleta Dourado Moeda**: Redefinição das variáveis de cor primária, sombras de neon e gradientes para a cor `#9c8555`, conferindo um visual sofisticado e metálico ao design system.
-- **Superfícies Neutras**: Ajuste das superfícies e fundos escuros para cinza neutro (`#121212`), aumentando o contraste com o dourado.
+### 🗂️ Componentes `ct-tabs` e `ct-tab-content`
+- **Navegação Estilo Navegador / VS Code**: Aba ativa com cantos superiores arredondados, destaque superior em dourado (`--ct-color-primary`) e integração contínua ao painel de conteúdo, além de encolhimento fluido e fade gradual em títulos longos.
+- **Controles Configuráveis**: Suporte às propriedades `showIcons` (exibe/oculta ícones Material Symbols, SVGs ou favicons), `showAddButton` (exibe/oculta o botão `+` de nova aba), `closable` (botão `×` e clique do meio) e `reorderable` (reordenação horizontal via Drag & Drop emitindo `@ct-tab-reorder`).
+- **Painel de Conteúdo Flexível**: O componente `<ct-tab-content>` suporta modo limpo/transparente por padrão ou modo com fundo vitrificado (`surface` no item ou `contentSurface` no `<ct-tabs>`), além de navegação acessível via teclado (`ArrowLeft`, `ArrowRight`, `Home`, `End`).
+
+### 🎨 Design Tokens de Cores
+- **Classes Utilitárias de Cor**: Adicionadas classes semânticas (`.text-brand`, `.text-primary`, `.text-secondary`, `.text-success`, `.text-warning`, `.text-error`, `.bg-background`, `.bg-surface`, `.bg-brand`, `.border-subtle`, `.border-brand`) em `src/style.css`.
+- **Documentação no Showcase**: Nova página **Cores / Colors** na seção de Design Tokens em `src/main.ts` e `src/i18n.ts`, exibindo swatches ao vivo e valores para Dark e Light Mode.
+
+### ✨ Identidade do Showcase
+- **Novo Favicon**: Substituição do `public/favicon.svg` padrão pelo emblema oficial em camadas douradas do CashTrack UI e atualização do título em `index.html`.
 
 ---
 
 ## Fixes (Correções)
-
-### 🧭 Showcase e Navegação
-- **Diferenciação no Menu Lateral**: Renomeação do item em Design Tokens para `Tokens de Tipografia` (em inglês: `Typography Tokens`) mantendo `Typography` em Componentes no `src/i18n.ts` e `src/main.ts`.
-- **Roteamento Seguro por ID**: O manipulador de navegação agora busca itens primariamente por `id`, evitando ambiguidades e colisões entre rotas homônimas.
-- **Tipos de Variantes na Documentação**: Atualização da documentação da propriedade `variant` de `ct-typography` para a escala T-Shirt (`xs` a `4xl`).
-
-### 📝 Documentação e Acentuação
-- **Codificação UTF-8**: Correção de caracteres especiais e acentos nos arquivos de changelog em português (`CHANGELOG.pt-BR.md`).
+- Nenhuma correção isolada além das novas funcionalidades e melhorias visuais descritas acima.
 
 ---
 
