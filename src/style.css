@@ -1,7 +1,7 @@
 :root {
-  /* Base Colors (Brand - Finora style) */
+  /* Base Colors (Brand - Gold & Neutral Gray) */
   --ct-color-primary: #9c8555;
-  /* Vibrant teal/cyan */
+  /* Metallic coin gold */
   --ct-color-success: #34D399;
   /* Soft neon green */
   --ct-color-error: #FF6B6B;
@@ -11,11 +11,11 @@
 
   /* Theme Variables (Default: Dark) */
   --ct-surface: rgba(30, 30, 30, 0.6);
-  /* Glassy dark teal-grey */
+  /* Neutral dark glass */
   --ct-surface-blur: blur(24px);
   /* Glass blur amount */
   --ct-background: #121212;
-  /* Very dark teal-grey */
+  /* Neutral dark background */
   --ct-border-color: rgba(255, 255, 255, 0.06);
   /* Subtle glass borders */
   --ct-text-primary: #FFFFFF;
@@ -38,7 +38,7 @@
 @media (prefers-color-scheme: light) {
   :root:not([data-theme="dark"]) {
     --ct-color-primary: #8a754b;
-    /* Darker cyan for better contrast */
+    /* Darker gold for light mode contrast */
     --ct-color-success: #388E3C;
     --ct-color-error: #D32F2F;
     --ct-color-warning: #F57C00;
@@ -376,6 +376,24 @@ cashtrack-showcase {
 .font-medium { font-weight: 500; }
 .font-semibold { font-weight: 600; }
 .font-bold { font-weight: 700; }
+
+/* Color Utilities */
+.text-primary { color: var(--ct-text-primary); }
+.text-secondary { color: var(--ct-text-secondary); }
+.text-brand { color: var(--ct-color-primary); }
+.text-success { color: var(--ct-color-success); }
+.text-error { color: var(--ct-color-error); }
+.text-warning { color: var(--ct-color-warning); }
+
+.bg-background { background-color: var(--ct-background); }
+.bg-surface { background-color: var(--ct-surface); }
+.bg-brand { background-color: var(--ct-color-primary); }
+.bg-success { background-color: var(--ct-color-success); }
+.bg-error { background-color: var(--ct-color-error); }
+.bg-warning { background-color: var(--ct-color-warning); }
+
+.border-subtle { border-color: var(--ct-border-color); }
+.border-brand { border-color: var(--ct-color-primary); }
 
 /* Spacing Utilities (Margins & Paddings) */
 

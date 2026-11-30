@@ -16,6 +16,8 @@ import './components/ct-drawer';
 import './components/ct-alert';
 import './components/ct-sidebar';
 import './components/ct-transaction-item';
+import './components/ct-tabs';
+import type { TabItem } from './components/ct-tabs';
 import { translations } from './i18n';
 import type { Language } from './i18n';
 
@@ -33,6 +35,20 @@ export class CashtrackShowcase extends LitElement {
   @state() private currentLang: Language = 'pt';
   @state() private changelogData: any = null;
 
+  @state() private demoTabs: TabItem[] = [
+    { id: 'tab-1', label: 'cashtrack-ui', icon: 'bolt' },
+    { id: 'tab-2', label: 'ID do cliente para Aplicativo Web', icon: 'shield' },
+    { id: 'tab-3', label: 'YouTube', icon: 'play_circle' },
+    { id: 'tab-4', label: 'cashtrack – Deployments', icon: 'rocket_launch' }
+  ];
+  @state() private activeDemoTab = 'tab-1';
+  @state() private tabsShowIcons = true;
+  @state() private tabsShowAddButton = true;
+  @state() private tabsClosable = true;
+  @state() private tabsReorderable = true;
+  @state() private tabsSurface = true;
+  @state() private tabCounter = 5;
+
   override connectedCallback() {
     super.connectedCallback();
     fetch(`${import.meta.env.BASE_URL}changelog.json`)
@@ -49,6 +65,7 @@ export class CashtrackShowcase extends LitElement {
       { id: 'changelog', label: t.changelog, icon: 'history', active: this.activeRouteId === 'changelog' },
       { id: 'storybook', label: 'Storybook', icon: 'menu_book', href: 'storybook/', external: true },
       { label: c.designTokens, isSeparator: true },
+      { id: 'tokens-colors', label: t.tokensColors, icon: 'palette', active: this.activeRouteId === 'tokens-colors' },
       { id: 'tokens-spacing', label: t.tokensSpacing, icon: 'space_bar', active: this.activeRouteId === 'tokens-spacing' },
       { id: 'tokens-typography', label: t.tokensTypography, icon: 'font_download', active: this.activeRouteId === 'tokens-typography' },
       { id: 'tokens-grid', label: t.tokensGrid, icon: 'grid_view', active: this.activeRouteId === 'tokens-grid' },
@@ -63,7 +80,8 @@ export class CashtrackShowcase extends LitElement {
       { id: 'drawer', label: t.drawer, icon: 'vertical_split', active: this.activeRouteId === 'drawer' },
       { id: 'alert', label: t.alert, icon: 'warning', active: this.activeRouteId === 'alert' },
       { id: 'transaction', label: t.transaction, icon: 'receipt_long', active: this.activeRouteId === 'transaction' },
-      { id: 'badge', label: t.badge, icon: 'label', active: this.activeRouteId === 'badge' }
+      { id: 'badge', label: t.badge, icon: 'label', active: this.activeRouteId === 'badge' },
+      { id: 'tabs', label: t.tabs, icon: 'tab', active: this.activeRouteId === 'tabs' }
     ];
   }
 
@@ -89,11 +107,53 @@ export class CashtrackShowcase extends LitElement {
     this.currentLang = e.detail.value as Language;
   }
 
-  private _renderPropsTable(props: Array<{ name: string, type: string, defaultVal: string, desc: string }>) {
+  private _handleDemoTabAdd() {
+    const t = translations[this.currentLang].docs;
+    const id = `tab-${this.tabCounter}`;
+    const newTab: TabItem = {
+      id,
+      label: `${t.tabsNewTabTitle} ${this.tabCounter}`,
+      icon: 'tab'
+    };
+    this.tabCounter++;
+    this.demoTabs = [...this.demoTabs, newTab];
+    this.activeDemoTab = id;
+  }
+
+  private _handleDemoTabClose(e: CustomEvent) {
+    const closedId = e.detail.id as string;
+    const idx = this.demoTabs.findIndex(tab => tab.id === closedId);
+    if (idx === -1) return;
+
+    const remaining = this.demoTabs.filter(tab => tab.id !== closedId);
+    this.demoTabs = remaining;
+
+    if (this.activeDemoTab === closedId && remaining.length > 0) {
+      const nextIdx = Math.min(idx, remaining.length - 1);
+      this.activeDemoTab = remaining[nextIdx].id;
+    }
+  }
+
+  private _handleDemoTabReorder(e: CustomEvent) {
+    this.demoTabs = [...(e.detail.tabs as TabItem[])];
+  }
+
+  private _resetDemoTabs() {
+    this.demoTabs = [
+      { id: 'tab-1', label: 'cashtrack-ui', icon: 'bolt' },
+      { id: 'tab-2', label: 'ID do cliente para Aplicativo Web', icon: 'shield' },
+      { id: 'tab-3', label: 'YouTube', icon: 'play_circle' },
+      { id: 'tab-4', label: 'cashtrack – Deployments', icon: 'rocket_launch' }
+    ];
+    this.activeDemoTab = 'tab-1';
+    this.tabCounter = 5;
+  }
+
+  private _renderPropsTable(props: Array<{ name: string, type: string, defaultVal: string, desc: string }>, title?: string) {
     const t = translations[this.currentLang].docs;
     return html`
       <ct-card style="margin-top: 24px;">
-        <ct-typography variant="2xl" style="margin-bottom: 16px;">${t.propsTitle}</ct-typography>
+        <ct-typography variant="2xl" style="margin-bottom: 16px;">${title || t.propsTitle}</ct-typography>
         <div style="overflow-x: auto;">
           <table class="props-table">
             <thead>
@@ -126,6 +186,94 @@ export class CashtrackShowcase extends LitElement {
     const s = translations[this.currentLang].sidebar;
 
     switch (this.activeRouteId) {
+        case 'tokens-colors': {
+          const brandTokens = [
+            { token: '--ct-color-primary', dark: '#9c8555', light: '#8a754b', desc: t.tokensColorsPrimaryDesc },
+            { token: '--ct-color-success', dark: '#34D399', light: '#388E3C', desc: t.tokensColorsSuccessDesc },
+            { token: '--ct-color-warning', dark: '#FBBF24', light: '#F57C00', desc: t.tokensColorsWarningDesc },
+            { token: '--ct-color-error', dark: '#FF6B6B', light: '#D32F2F', desc: t.tokensColorsErrorDesc },
+          ];
+          const surfaceTokens = [
+            { token: '--ct-background', dark: '#121212', light: '#F5F7FA', usage: t.tokensColorsBgUsage },
+            { token: '--ct-surface', dark: 'rgba(30, 30, 30, 0.6)', light: 'rgba(255, 255, 255, 0.9)', usage: t.tokensColorsSurfaceUsage },
+            { token: '--ct-text-primary', dark: '#FFFFFF', light: '#212121', usage: t.tokensColorsTextPrimaryUsage },
+            { token: '--ct-text-secondary', dark: '#8D9B9D', light: '#757575', usage: t.tokensColorsTextSecondaryUsage },
+            { token: '--ct-border-color', dark: 'rgba(255, 255, 255, 0.06)', light: 'rgba(0, 0, 0, 0.06)', usage: t.tokensColorsBorderUsage },
+            { token: '--ct-overlay-hover', dark: 'rgba(255, 255, 255, 0.05)', light: 'rgba(0, 0, 0, 0.05)', usage: t.tokensColorsHoverUsage },
+            { token: '--ct-overlay-active', dark: 'rgba(255, 255, 255, 0.1)', light: 'rgba(0, 0, 0, 0.1)', usage: t.tokensColorsActiveUsage },
+            { token: '--ct-backdrop', dark: 'rgba(0, 0, 0, 0.7)', light: 'rgba(0, 0, 0, 0.3)', usage: t.tokensColorsBackdropUsage },
+          ];
+          return html`
+            <ct-typography variant="4xl">${t.tokensColorsTitle}</ct-typography>
+            <ct-typography variant="base" color="var(--ct-text-secondary)" style="margin-bottom: 32px;">
+              ${t.tokensColorsDesc}
+            </ct-typography>
+
+            <ct-card style="margin-bottom: 24px;">
+              <ct-typography variant="3xl" style="margin-bottom: 16px;">${t.tokensColorsBrandTitle}</ct-typography>
+              <div class="grid grid-cols-12 gap-4">
+                ${brandTokens.map(item => html`
+                  <div class="col-span-6 md:col-span-12 p-4" style="border: 1px solid var(--ct-border-color); border-radius: var(--ct-radius-md);">
+                    <div style="height: 56px; border-radius: 8px; background: var(${item.token}); margin-bottom: 12px; border: 1px solid var(--ct-border-color);"></div>
+                    <code style="display: inline-block; margin-bottom: 8px;">${item.token}</code>
+                    <div style="display: flex; flex-wrap: wrap; gap: 8px; margin-bottom: 8px; font-size: 12px;">
+                      <code>Dark: ${item.dark}</code>
+                      <code>Light: ${item.light}</code>
+                    </div>
+                    <ct-typography variant="sm" color="var(--ct-text-secondary)">${item.desc}</ct-typography>
+                  </div>
+                `)}
+              </div>
+            </ct-card>
+
+            <ct-card style="margin-bottom: 24px;">
+              <ct-typography variant="3xl" style="margin-bottom: 16px;">${t.tokensColorsSurfaceTitle}</ct-typography>
+              <div style="overflow-x: auto;">
+                <table class="props-table">
+                  <thead>
+                    <tr>
+                      <th>${t.tokensColorsColPreview}</th>
+                      <th>${t.tokensColorsColToken}</th>
+                      <th>${t.tokensColorsColDark}</th>
+                      <th>${t.tokensColorsColLight}</th>
+                      <th>${t.tokensColorsColUsage}</th>
+                    </tr>
+                  </thead>
+                  <tbody>
+                    ${surfaceTokens.map(item => html`
+                      <tr>
+                        <td>
+                          <div style="width: 28px; height: 28px; border-radius: 6px; background: var(${item.token}); border: 1px solid var(--ct-border-color);"></div>
+                        </td>
+                        <td><code>${item.token}</code></td>
+                        <td><code>${item.dark}</code></td>
+                        <td><code>${item.light}</code></td>
+                        <td>${item.usage}</td>
+                      </tr>
+                    `)}
+                  </tbody>
+                </table>
+              </div>
+            </ct-card>
+
+            <ct-card>
+              <ct-typography variant="3xl" style="margin-bottom: 16px;">${t.tokensGridCodeTitle}</ct-typography>
+              <pre class="code-block" style="margin: 0;"><code>/* Via CSS Custom Properties */
+.custom-box {
+  background: var(--ct-surface);
+  border: 1px solid var(--ct-border-color);
+  color: var(--ct-color-primary);
+}
+
+/* Via Utility Classes */
+&lt;div class="bg-surface p-4"&gt;
+  &lt;span class="text-brand font-semibold"&gt;Destaque&lt;/span&gt;
+  &lt;p class="text-secondary text-sm"&gt;Descrição secundária&lt;/p&gt;
+&lt;/div&gt;</code></pre>
+            </ct-card>
+          `;
+        }
+
         case 'tokens-spacing':
           return html`
             <ct-typography variant="4xl">${t.tokensSpacingTitle}</ct-typography>
@@ -513,6 +661,103 @@ export class CashtrackShowcase extends LitElement {
           { name: 'variant', type: "'success' | 'error' | 'warning' | 'info' | 'default'", defaultVal: "'default'", desc: 'Visual variant representing the status.' }
         ])}
         `;
+
+      case 'tabs': {
+        const sampleBodies: Record<string, string> = {
+          'tab-1': t.tabsSampleBody1,
+          'tab-2': t.tabsSampleBody2,
+          'tab-3': t.tabsSampleBody3,
+          'tab-4': t.tabsSampleBody4,
+        };
+        return html`
+          <ct-typography variant="4xl">${s.tabs}</ct-typography>
+          <ct-typography variant="base" color="var(--ct-text-secondary)" style="margin-bottom: 32px;">
+            ${t.tabsDesc}
+          </ct-typography>
+
+          <ct-card style="margin-bottom: 24px;">
+            <div style="display: flex; flex-wrap: wrap; gap: 8px; margin-bottom: 20px;">
+              <ct-button size="small" variant="${this.tabsShowIcons ? 'primary' : 'secondary'}" @click="${() => this.tabsShowIcons = !this.tabsShowIcons}">
+                ${t.tabsShowIcons}: ${this.tabsShowIcons ? 'ON' : 'OFF'}
+              </ct-button>
+              <ct-button size="small" variant="${this.tabsShowAddButton ? 'primary' : 'secondary'}" @click="${() => this.tabsShowAddButton = !this.tabsShowAddButton}">
+                ${t.tabsShowAdd}: ${this.tabsShowAddButton ? 'ON' : 'OFF'}
+              </ct-button>
+              <ct-button size="small" variant="${this.tabsClosable ? 'primary' : 'secondary'}" @click="${() => this.tabsClosable = !this.tabsClosable}">
+                ${t.tabsClosable}: ${this.tabsClosable ? 'ON' : 'OFF'}
+              </ct-button>
+              <ct-button size="small" variant="${this.tabsReorderable ? 'primary' : 'secondary'}" @click="${() => this.tabsReorderable = !this.tabsReorderable}">
+                ${t.tabsReorderable}: ${this.tabsReorderable ? 'ON' : 'OFF'}
+              </ct-button>
+              <ct-button size="small" variant="${this.tabsSurface ? 'primary' : 'secondary'}" @click="${() => this.tabsSurface = !this.tabsSurface}">
+                ${t.tabsSurfaceContent}: ${this.tabsSurface ? 'ON' : 'OFF'}
+              </ct-button>
+              <ct-button size="small" variant="outline" @click="${this._resetDemoTabs}">
+                ${t.tabsResetDemo}
+              </ct-button>
+            </div>
+
+            <div style="margin-bottom: 24px;">
+              <ct-tabs
+                .tabs="${this.demoTabs}"
+                activeTab="${this.activeDemoTab}"
+                .showIcons="${this.tabsShowIcons}"
+                ?showAddButton="${this.tabsShowAddButton}"
+                .closable="${this.tabsClosable}"
+                ?reorderable="${this.tabsReorderable}"
+                ?contentSurface="${this.tabsSurface}"
+                @ct-tab-change="${(e: CustomEvent) => this.activeDemoTab = e.detail.id}"
+                @ct-tab-add="${this._handleDemoTabAdd}"
+                @ct-tab-close="${this._handleDemoTabClose}"
+                @ct-tab-reorder="${this._handleDemoTabReorder}"
+              >
+                ${this.demoTabs.map(tab => html`
+                  <ct-tab-content tabId="${tab.id}">
+                    <ct-typography variant="xl" class="mb-2">${tab.label}</ct-typography>
+                    <ct-typography variant="base" color="var(--ct-text-secondary)">
+                      ${sampleBodies[tab.id] || t.tabsNewTabBody}
+                    </ct-typography>
+                  </ct-tab-content>
+                `)}
+              </ct-tabs>
+            </div>
+
+            <pre class="code-block"><code>&lt;ct-tabs
+  .tabs="\${this.tabs}"
+  activeTab="\${this.activeTab}"
+  .showIcons="\${true}"
+  ?showAddButton="\${true}"
+  ?reorderable="\${true}"
+  ?contentSurface="\${true}"
+  @ct-tab-change="\${(e) =&gt; this.activeTab = e.detail.id}"
+  @ct-tab-add="\${this.addTab}"
+  @ct-tab-close="\${this.closeTab}"
+  @ct-tab-reorder="\${this.reorderTabs}"&gt;
+  &lt;ct-tab-content tabId="tab-1" ?surface="\${true}"&gt;
+    Conteúdo da aba
+  &lt;/ct-tab-content&gt;
+&lt;/ct-tabs&gt;</code></pre>
+          </ct-card>
+
+          ${this._renderPropsTable([
+          { name: 'tabs', type: 'TabItem[]', defaultVal: '[]', desc: 'List of tabs ({ id, label, icon?, closable?, disabled? }). Optional if using declarative <ct-tab-content> metadata.' },
+          { name: 'activeTab', type: 'string', defaultVal: "''", desc: 'ID of the currently active tab.' },
+          { name: 'showIcons', type: 'boolean', defaultVal: 'true', desc: 'Controls whether tab icons are displayed.' },
+          { name: 'showAddButton', type: 'boolean', defaultVal: 'false', desc: 'Displays or hides the browser-style new tab (+) button.' },
+          { name: 'closable', type: 'boolean', defaultVal: 'true', desc: 'Allows closing tabs via × button and middle-click.' },
+          { name: 'reorderable', type: 'boolean', defaultVal: 'false', desc: 'Enables or disables horizontal Drag & Drop tab reordering.' },
+          { name: 'contentSurface', type: 'boolean', defaultVal: 'false', desc: 'Applies glassmorphic surface background to child <ct-tab-content> panels.' }
+        ])}
+
+          ${this._renderPropsTable([
+          { name: 'tabId', type: 'string', defaultVal: "''", desc: 'Identifier linking this panel to a tab item.' },
+          { name: 'active', type: 'boolean', defaultVal: 'false', desc: 'Controls visibility of the tab panel (managed automatically by <ct-tabs>).' },
+          { name: 'surface', type: 'boolean', defaultVal: 'false', desc: 'False for clean/transparent container; true for glassmorphic surface background.' },
+          { name: 'label', type: 'string', defaultVal: "''", desc: 'Optional declarative tab title when omitting .tabs on <ct-tabs>.' },
+          { name: 'icon', type: 'string', defaultVal: "''", desc: 'Optional declarative icon name, SVG string, or image URL.' }
+        ], t.tabsContentPropsTitle)}
+        `;
+      }
 
       case 'changelog':
         const langKey = this.currentLang === 'pt' ? 'pt-BR' : 'en';
